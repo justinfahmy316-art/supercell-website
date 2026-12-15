@@ -1,21 +1,25 @@
-# OPEN-WORLD NEXT GEN — Unity 6 Prototype
+# OPEN WORLD NEXT GEN — Unity 6 Prototype
 
-Eigenständiges Open-World-Action- und Fahrspiel mit Unity 6 und URP.
+Eigenständiges Open-World-Action- und Fahrspiel mit Unity 6 und URP. Dieses Repository enthält die Quellcode-Grundlage eines 3D-Prototyps, nicht bereits ein fertiges AAA-Spiel.
 
 ## Aktueller Ausbaustand
-Die aktuelle Projektversion enthält:
-- Prozedural erzeugte Stadtregion mit einem 5×5-Straßenraster und Kreuzungen
-- Third-Person-Spielersteuerung mit Sprint und Sprung
-- Steuerbares Fahrzeug mit Rigidbody-Fahrphysik und Ein-/Aussteigen
-- Zwölf einfache KI-Verkehrsfahrzeuge auf mehreren verbundenen Rundkursen
-- 25 zeitgesteuerte Kreuzungsampeln; KI-Verkehr hält bei Rot
+- Erweiterte prozedural erzeugte Region mit 7×7-Straßennetz, 36 Stadtblöcken und verbundenen Kreuzungen
+- Innenstadt, Parks, Strandpromenade, Hafen, Flughafen, Waldgebiet und südliches Dorf
+- Gebäude-Fensterflächen und einfache Fassadendetails
+- Third-Person-Spielersteuerung, Sprint und Sprung
+- Steuerbares Fahrzeug mit Rigidbody-Fahrphysik und Fahrzeugwechsel
+- 18 einfache KI-Verkehrsfahrzeuge auf sechs Rundkursen
+- 49 zeitgesteuerte Kreuzungssignale; KI-Verkehr reagiert vereinfacht auf Rot und Hindernisse
 - Zwei unabhängige Polizeistreifen mit eigenem Fahrzeugdesign
 - Polizeilicht und prozedural erzeugter Sirenenton bei Übernahme eines Polizeiautos (G / Gamepad-Ost-Taste)
 - Spieler und Passanten mit einfachem prozeduralem Arm-/Bein-Walk-Cycle
 - Tageszeit und Regen
-- Drei Stadtrundfahrt-Checkpoints
-- HUD mit FPS-/CPU-/GPU-/RAM-Anzeige
-- Speichern/Laden von Position, Fahrzeug, Wetter, Uhrzeit und Missionsfortschritt
+- Drei Stadtrundfahrt-Checkpoints (Innenstadt, Flughafen, Hafen)
+- HUD mit FPS-/CPU-/GPU-/RAM-Anzeige sowie Minikarte mit Spieler-, Orts- und Missionsmarkern
+- Speichern/Laden von Spieler- und Fahrzeugpose, Fahrzeugauswahl, Wetter, Uhrzeit und Missionsfortschritt
+- Tastatur/Maus sowie Gamepad-Eingabe über Unity Input System
+- Editor-Menüs zum Erzeugen der Startszene und zum Erstellen eines Windows-x64-Builds
+- Python-basierter statischer Projektcheck und GitHub-Actions-Workflow
 
 ## Projektvoraussetzungen
 - Unity Hub
@@ -43,7 +47,14 @@ Die aktuelle Projektversion enthält:
 | Pause | Esc | Options / Start |
 | Polizeilicht und Sirene (im Polizeiauto) | G | Ost-Taste / Circle |
 
-## Offene Arbeiten
-Die aktuelle Version ist weiterhin ein Prototyp mit einfachen prozeduralen Platzhaltermodellen. Die riesige gestreamte Open World, hochqualitative Figuren- und Fahrzeugmodelle, vollständige Animationssets, begehbare Innenräume, umfangreiche Story-Kampagne, Immobilien-/Wirtschaftssysteme, Boote/Flugzeuge und Online-Modus fehlen noch.
+## Statischer Projektcheck
+Mit Python 3 kann die Projektstruktur geprüft werden:
 
-Unity-Kompilierung, Windows-Build, FPS-/RAM-Messung und Stabilitätstests auf dem Lenovo IdeaPad 3i Slim sind noch nicht bestätigt. Es werden daher keine 30/60-FPS- oder Fehlerfreiheitsversprechen abgegeben.
+```bash
+python Tools/validate_project.py
+```
+
+Dieser Check ersetzt keinen Unity-Kompiliertest, Play-Mode-Test oder Windows-Build.
+
+## Noch offen
+Die riesige gestreamte Open World, hochwertige Figuren-/Fahrzeugmodelle, vollständige Animationssets, begehbare Innenräume, große Story-Kampagne, Wirtschaft/Immobilien, umfangreiche Nebenmissionen, Boote/Flugzeuge und Online-Modus fehlen noch. Unity-Kompilierung, Windows-EXE, FPS-/RAM-Messung und Stabilitätstests auf dem Lenovo müssen noch durchgeführt werden. Es werden daher keine Leistungs- oder Fehlerfreiheitsversprechen abgegeben.
