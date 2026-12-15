@@ -1,53 +1,47 @@
-# OPEN-WORLD NEXT GEN
+# OPEN-WORLD NEXT GEN — Unity Starter Game
 
-Eigenständiges Open-World-Action- und Fahrspiel mit Unity und URP.
+Eigenständiges Open-World-Fahrspiel mit Unity 6 und URP.
 
-## Projektziel
-Eine spielbare, zusammenhängende 3D-Stadtregion für Windows. Die Entwicklung beginnt mit einer kleinen, stabilen Spielregion und wird anschließend modular erweitert.
+## Aktueller Stand
+Ein Unity-Quellprojekt mit prozedural erzeugter 3D-Stadtregion, Third-Person-Spieler, steuerbarem Auto, einfacher Verkehr-KI, Fußgängern, Wetter-/Tageszeit-Grundsystem, Stadtrundfahrt-Checkpoints und Speicherfunktion wurde erstellt.
 
-## Zielhardware
-- Windows 11
-- Lenovo IdeaPad 3i Slim
-- Intel Core i5 (genaues Modell noch zu ermitteln)
-- Integrierte Intel-Grafik (genaues Modell noch zu ermitteln)
-- 16 GB RAM (laut bisheriger Projektangabe; vor Optimierung prüfen)
+**Wichtig:** Das ist eine erste spielbare Grundlage und noch nicht das vollständige AAA-Spiel. Unity wurde in dieser Umgebung nicht ausgeführt; ein erfolgreicher Kompiliertest, Windows-Build und FPS-Test sind daher noch nicht bestätigt.
 
-## Erste spielbare Ausbaustufe
-1. Unity-Projekt mit URP
-2. Begehbarer Spieler mit Third-Person-Kamera
-3. Mehrere verbundene Straßen, Kreuzungen und einfache Stadtblöcke
-4. Ein steuerbares Fahrzeug mit Kollisionen
-5. Einfacher KI-Verkehr auf dem Straßennetz
-6. Einfache Fußgänger-NPCs
-7. PS4-Controller- und Tastatursteuerung
-8. Pausemenü und lokale Speichergrundlage
+## Enthaltene Systeme
+- Mehrere verbundene Straßen und Kreuzungen als 5×5-Raster
+- Gebäude, Parks, Bäume, Laternen, Küste und Hafenrand aus prozeduralen Platzhaltermodellen
+- Third-Person-Bewegung, Sprint und Sprung
+- Fahrbares Auto, Beschleunigung, Bremsen, Lenkung, Kollisionen und Ein-/Aussteigen
+- Einfache KI-Verkehrswagen und Fußgänger
+- Tageszeiten, dynamisches Sonnenlicht und Regen
+- Drei Stadtrundfahrt-Checkpoints
+- HUD, Pause, Hilfe, Speichern und Laden
+- Tastatur/Maus sowie Gamepad-Eingabe über Unity Input System
 
-## Geplante Module
-- Core
-- Player
-- Camera
-- Vehicles
-- World
-- Roads
-- Traffic
-- NPCs
-- Police
-- Weather
-- Missions
-- UI
-- Audio
-- SaveSystem
-- Optimization
-- Tests
+## Projekt starten
+1. Unity Hub öffnen und den Projektordner OPEN-WORLD-NEXT-GEN hinzufügen.
+2. Projekt mit Unity 6 (6000.0.x) öffnen und den Paketimport abwarten.
+3. Im Unity-Menü OPEN WORLD → 1 - Prepare Project and Main Scene ausführen.
+4. Assets/Scenes/Main.unity öffnen und Play drücken.
+5. Mit OPEN WORLD → 2 - Build Windows Player eine Windows-x64-Version bauen.
 
-## Qualitätsregeln
-- Nicht implementierte Funktionen werden als offen markiert.
-- Keine FPS- oder Fehlerfreiheitsversprechen ohne Messungen.
-- Jede Ausbaustufe wird gebaut und getestet, bevor die nächste große Ausbaustufe beginnt.
-- Eigene Figuren, Fahrzeuge, Orte, Geschichten und Audioinhalte verwenden.
+Bei fehlender Eingabe: Edit → Project Settings → Player → Active Input Handling auf Input System Package (New) oder Both setzen und Unity neu starten.
 
-## Entwicklungsstatus
-**Status: Projektordner angelegt.** Unity-Projektdateien und ausführbare Builds sind noch nicht erstellt.
+## Steuerung
+- WASD / linker Stick: laufen und lenken
+- Maus / rechter Stick: Kamera
+- Shift / L1: sprinten
+- Leertaste / Cross: springen bzw. bremsen
+- F / Triangle: Auto betreten oder verlassen
+- F5: Regen umschalten
+- F6: speichern
+- F9: laden
+- Esc / Options: Pause
+- F1: Hilfe ein-/ausblenden
 
-## Nächster Schritt
-Die tatsächliche Laptop-Hardware ermitteln und ein minimales Unity-URP-Projekt mit Spieler, Kamera und einer kleinen begehbaren Testregion erstellen.
+Im Auto: W beschleunigen, S rückwärts/verlangsamen, A/D lenken.
+
+## Noch offen
+Große AAA-Welt, hochwertige Figuren und Fahrzeugmodelle, echte Animationssets, begehbare Innenräume, Polizei, vollständige Story-Kampagne, erweiterte Missionen, Boote/Flugzeuge, Wirtschaft/Immobilien, Online-Modus und Installationspaket. FPS, Stabilität und Kompatibilität müssen auf dem konkreten Lenovo getestet werden.
+
+Weitere Details stehen in DEVELOPMENT_STATUS.md.
