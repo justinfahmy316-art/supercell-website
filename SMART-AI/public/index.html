@@ -7,6 +7,7 @@
   <meta name="description" content="NEXUS AI – dein persönlicher KI-Assistent.">
   <title>NEXUS AI</title>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/settings.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -48,8 +49,25 @@
           <strong>NEXUS AI</strong>
         </div>
         <div class="topbar-right">
+          <label class="picker-control">
+            <span>MODELL</span>
+            <select id="modelSelect" aria-label="KI-Modell">
+              <option value="gpt-6.3-astra">GPT-6.3 Astra · Flaggschiff</option>
+              <option value="gpt-6.2-sol">GPT-6.2 Sol · Ausgewogen</option>
+              <option value="gpt-6-luna">GPT-6 Luna · Sparsam</option>
+            </select>
+          </label>
+          <label class="picker-control reasoning-picker">
+            <span>DENKSTUFE</span>
+            <select id="reasoningSelect" aria-label="Denkstufe">
+              <option value="high">High</option>
+              <option value="xhigh">Extra hoch</option>
+              <option value="max">Maximum</option>
+              <option value="medium">Mittel</option>
+              <option value="low">Niedrig</option>
+            </select>
+          </label>
           <span class="status-pill" id="statusPill"><i></i><span>Prüfe Verbindung …</span></span>
-          <span class="model-pill" id="modelPill">Modell wird geladen</span>
         </div>
       </header>
 
@@ -98,7 +116,7 @@
               </button>
             </div>
           </form>
-          <p class="disclaimer">NEXUS kann Fehler machen. Prüfe wichtige Informationen. API-Nutzung kann kostenpflichtig sein.</p>
+          <p class="disclaimer">NEXUS kann Fehler machen. GPT-6.3 Astra API: 8 $ pro 1 Mio. Eingabetokens und 40 $ pro 1 Mio. Ausgabetokens. API-Kosten sind extra; nur mit Zustimmung und Aufsicht eines Erwachsenen nutzen.</p>
         </div>
       </footer>
     </main>
