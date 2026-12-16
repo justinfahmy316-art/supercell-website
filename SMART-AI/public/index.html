@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="NEXUS AI – dein persönlicher KI-Assistent.">
+  <title>NEXUS AI</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div class="brand-copy">
+          <strong>NEXUS<span>AI</span></strong>
+          <small>PERSONAL INTELLIGENCE</small>
+        </div>
+      </div>
+
+      <button class="new-chat-button" id="newChatButton" type="button">
+        <span class="plus">＋</span>
+        <span>Neuer Chat</span>
+      </button>
+
+      <div class="history-heading">LETZTE CHATS</div>
+      <nav class="chat-history" id="chatHistory" aria-label="Chat-Verlauf"></nav>
+
+      <div class="sidebar-bottom">
+        <div class="local-card">
+          <span class="local-dot"></span>
+          <div>
+            <strong>Lokaler Modus</strong>
+            <small>Dein Schlüssel bleibt auf deinem PC</small>
+          </div>
+        </div>
+        <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">GitHub-Projekt</a>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenuButton" type="button" aria-label="Menü öffnen">☰</button>
+        <div class="topbar-title">
+          <span class="eyebrow">KI-ASSISTENT</span>
+          <strong>NEXUS AI</strong>
+        </div>
+        <div class="topbar-right">
+          <span class="status-pill" id="statusPill"><i></i><span>Prüfe Verbindung …</span></span>
+          <span class="model-pill" id="modelPill">Modell wird geladen</span>
+        </div>
+      </header>
+
+      <section class="conversation" id="conversation" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <div class="orb-wrap">
+            <div class="orb"><span></span><span></span><span></span></div>
+          </div>
+          <div class="welcome-kicker">DEIN DIGITALER PARTNER</div>
+          <h1>Was möchtest du<br><span>herausfinden?</span></h1>
+          <p>Frage, lerne, plane oder entwickle etwas. NEXUS hilft dir Schritt für Schritt.</p>
+          <div class="suggestions">
+            <button type="button" class="suggestion" data-prompt="Erkläre mir künstliche Intelligenz einfach und mit Beispielen.">
+              <span class="suggestion-icon">✦</span>
+              <span><b>Etwas verstehen</b><small>Komplexe Themen einfach erklärt</small></span>
+              <span class="suggestion-arrow">↗</span>
+            </button>
+            <button type="button" class="suggestion" data-prompt="Hilf mir, eine moderne App zu planen und zu programmieren.">
+              <span class="suggestion-icon">⌘</span>
+              <span><b>Etwas entwickeln</b><small>Ideen in Code verwandeln</small></span>
+              <span class="suggestion-arrow">↗</span>
+            </button>
+            <button type="button" class="suggestion" data-prompt="Erstelle einen Lernplan mit kurzen Erklärungen und Übungsaufgaben.">
+              <span class="suggestion-icon">◈</span>
+              <span><b>Besser lernen</b><small>Schritt für Schritt üben</small></span>
+              <span class="suggestion-arrow">↗</span>
+            </button>
+          </div>
+        </div>
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <footer class="composer-area">
+        <div class="composer-wrap">
+          <form class="composer" id="chatForm">
+            <textarea id="messageInput" rows="1" maxlength="12000" placeholder="Schreibe deine Nachricht an NEXUS …" aria-label="Nachricht" required></textarea>
+            <div class="composer-actions">
+              <label class="web-toggle" title="Die Websuche kann zusätzliche API-Kosten verursachen.">
+                <input type="checkbox" id="webSearchToggle">
+                <span class="toggle-track"></span>
+                <span>Websuche</span>
+              </label>
+              <span class="composer-hint">Enter zum Senden · Shift + Enter für neue Zeile</span>
+              <button class="send-button" id="sendButton" type="submit" aria-label="Nachricht senden">
+                <span>Senden</span><b>↑</b>
+              </button>
+            </div>
+          </form>
+          <p class="disclaimer">NEXUS kann Fehler machen. Prüfe wichtige Informationen. API-Nutzung kann kostenpflichtig sein.</p>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
