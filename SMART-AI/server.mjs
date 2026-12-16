@@ -34,22 +34,34 @@ loadEnvFile();
 
 const HOST = "127.0.0.1";
 const PORT = Number(process.env.PORT || 3210);
-const MODEL = process.env.OPENAI_MODEL || "gpt-6.3-astra";
+const MODEL_OPTIONS = {
+  "gpt-6.3-astra": "GPT-6.3 Astra",
+  "gpt-6.2-sol": "GPT-6.2 Sol",
+  "gpt-6-luna": "GPT-6 Luna"
+};
+const REASONING_OPTIONS = new Set(["low", "medium", "high", "xhigh", "max"]);
+const configuredModel = process.env.OPENAI_MODEL || "gpt-6.3-astra";
+const MODEL = Object.hasOwn(MODEL_OPTIONS, configuredModel) ? configuredModel : "gpt-6.3-astra";
 const API_KEY = process.env.OPENAI_API_KEY || "";
 const BASE_URL = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/+$/, "");
 const WEB_SEARCH_ALLOWED = String(process.env.ENABLE_WEB_SEARCH || "false").toLowerCase() === "true";
-const REASONING_EFFORT = process.env.OPENAI_REASONING_EFFORT || "";
+const configuredEffort = process.env.OPENAI_REASONING_EFFORT || "high";
+const REASONING_EFFORT = REASONING_OPTIONS.has(configuredEffort) ? configuredEffort : "high";
 const PUBLIC_DIR = resolve(process.cwd(), "public");
 
 const SYSTEM_INSTRUCTIONS = [
-  "You are NEXUS, a capable, careful, and helpful AI assistant.",
-  "Answer in the language used by the user unless they request another language.",
-  "Be accurate and practical. Explain complex ideas clearly and adapt explanations to the user's level.",
-  "Never pretend to know something you do not know. State uncertainty and distinguish facts from estimates.",
-  "For current or niche facts, use web search when it is available and useful. Cite sources provided by the search tool.",
-  "For coding tasks, provide complete, runnable solutions and point out important setup requirements.",
-  "Do not claim that you are conscious, infallible, or objectively smarter than other AI systems.",
-  "Keep a respectful tone and ask a focused follow-up only when essential information is missing."
+  "You are NEXUS, a rigorous, helpful AI assistant powered by the model selected for this request.",
+  "Answer in the user's language. Adapt the explanation to the user's age, knowledge, and stated goal.",
+  "Prioritize correctness, useful detail, and completing the actual task over sounding impressive.",
+  "For difficult requests, identify the goal and constraints, break the task into manageable parts, and check that the final answer satisfies them.",
+  "Check calculations, code logic, names, dates, and assumptions before answering. For code, prefer complete runnable examples and include practical tests or verification steps.",
+  "Use web search when current information is needed and the user enabled it. Cite search sources and distinguish confirmed facts from estimates.",
+  "When evidence is incomplete or conflicting, say so plainly. Never invent sources, features, test results, or capabilities.",
+  "If the user's assumption is incorrect, politely explain the correction instead of simply agreeing.",
+  "Keep explanations clear and structured. Give the direct result first, then the most useful reasoning and caveats.",
+  "Do not reveal private chain-of-thought. Provide concise explanations of conclusions and verification instead.",
+  "Do not claim consciousness, infallibility, or guaranteed superiority over other AI systems.",
+  "Ask a focused follow-up only when essential information is missing."
 ].join("\n");
 
 const staticFiles = {
@@ -183,17 +195,21 @@ async function handleChat(req, res) {
   }
 
   const wantsWebSearch = body.webSearch === true && WEB_SEARCH_ALLOWED;
+  const requestedModel = typeof body.model === "string" && Object.hasOwn(MODEL_OPTIONS, body.model)
+    ? body.model
+    : MODEL;
+  const requestedEffort = typeof body.reasoning === "string" && REASONING_OPTIONS.has(body.reasoning)
+    ? body.reasoning
+    : REASONING_EFFORT;
   const payload = {
-    model: MODEL,
+    model: requestedModel,
     instructions: SYSTEM_INSTRUCTIONS,
     input: messages,
-    max_output_tokens: 3000,
+    max_output_tokens: 8000,
     store: false
   };
 
-  if (REASONING_EFFORT) {
-    payload.reasoning = { effort: REASONING_EFFORT };
-  }
+  payload.reasoning = { effort: requestedEffort };
 
   if (wantsWebSearch) {
     payload.tools = [{ type: "web_search" }];
@@ -207,7 +223,7 @@ async function handleChat(req, res) {
         "Content-Type": "application/json"
       },
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(90_000)
+      signal: AbortSignal.timeout(180_000)
     });
 
     const data = await apiResponse.json().catch(() => ({}));
@@ -233,7 +249,8 @@ async function handleChat(req, res) {
 
     return json(res, 200, {
       reply,
-      model: MODEL,
+      model: requestedModel,
+      reasoning: requestedEffort,
       sources: extractSources(data)
     });
   } catch (error) {
@@ -263,6 +280,9 @@ const server = createServer(async (req, res) => {
     return json(res, 200, {
       configured: Boolean(API_KEY),
       model: MODEL,
+      reasoning: REASONING_EFFORT,
+      models: MODEL_OPTIONS,
+      reasoningOptions: Array.from(REASONING_OPTIONS),
       webSearchAllowed: WEB_SEARCH_ALLOWED
     });
   }
