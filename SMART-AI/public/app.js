@@ -10,8 +10,9 @@ const elements = {
   messageInput: document.getElementById("messageInput"),
   sendButton: document.getElementById("sendButton"),
   webSearchToggle: document.getElementById("webSearchToggle"),
+  modelSelect: document.getElementById("modelSelect"),
+  reasoningSelect: document.getElementById("reasoningSelect"),
   statusPill: document.getElementById("statusPill"),
-  modelPill: document.getElementById("modelPill"),
   toast: document.getElementById("toast"),
   sidebar: document.getElementById("sidebar"),
   mobileMenuButton: document.getElementById("mobileMenuButton")
@@ -149,7 +150,9 @@ function renderMessages() {
 
     const name = document.createElement("div");
     name.className = "message-name";
-    name.textContent = message.role === "user" ? "Du" : "NEXUS";
+    name.textContent = message.role === "user"
+      ? "Du"
+      : "NEXUS" + (message.model ? " · " + message.model : "") + (message.reasoning ? " · " + message.reasoning : "");
 
     const text = document.createElement("div");
     text.className = "message-text";
@@ -192,6 +195,8 @@ function render() {
   renderMessages();
   elements.newChatButton.disabled = state.busy;
   elements.sendButton.disabled = state.busy;
+  elements.modelSelect.disabled = state.busy;
+  elements.reasoningSelect.disabled = state.busy;
 }
 
 async function checkStatus() {
@@ -200,7 +205,12 @@ async function checkStatus() {
     if (!response.ok) throw new Error("Status nicht erreichbar");
     const status = await response.json();
 
-    elements.modelPill.textContent = status.model || "KI-Modell";
+    if (status.model && Array.from(elements.modelSelect.options).some((option) => option.value === status.model)) {
+      elements.modelSelect.value = status.model;
+    }
+    if (status.reasoning && Array.from(elements.reasoningSelect.options).some((option) => option.value === status.reasoning)) {
+      elements.reasoningSelect.value = status.reasoning;
+    }
     state.webSearchAllowed = status.webSearchAllowed === true;
     elements.webSearchToggle.disabled = !state.webSearchAllowed;
 
@@ -251,7 +261,9 @@ async function sendMessage(textOverride) {
           role: message.role,
           content: message.content
         })),
-        webSearch: elements.webSearchToggle.checked
+        webSearch: elements.webSearchToggle.checked,
+        model: elements.modelSelect.value,
+        reasoning: elements.reasoningSelect.value
       })
     });
 
@@ -263,6 +275,8 @@ async function sendMessage(textOverride) {
     chat.messages.push({
       role: "assistant",
       content: data.reply,
+      model: data.model || elements.modelSelect.value,
+      reasoning: data.reasoning || elements.reasoningSelect.value,
       sources: Array.isArray(data.sources) ? data.sources : []
     });
   } catch (error) {
