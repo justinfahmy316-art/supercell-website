@@ -1,0 +1,13 @@
+{
+  "name": "nexus-smart-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local AI chat application powered by the OpenAI Responses API.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
