@@ -1,0 +1,24 @@
+.topbar-right { gap: 9px; }
+.picker-control { display: flex; flex-direction: column; gap: 3px; min-width: 150px; }
+.picker-control > span { color: #7887a4; font-size: 7px; font-weight: 850; letter-spacing: 1.2px; padding-left: 5px; }
+.picker-control select {
+  max-width: 190px; height: 30px; border: 1px solid rgba(139, 120, 255, .24);
+  border-radius: 8px; padding: 0 25px 0 9px; color: #ddd9ff;
+  background: #111a2b; font-size: 9px; outline: none; cursor: pointer;
+}
+.picker-control select:focus { border-color: #8b78ff; }
+.picker-control select:disabled { opacity: .6; cursor: wait; }
+.reasoning-picker { min-width: 105px; }
+.reasoning-picker select { max-width: 115px; }
+@media (max-width: 900px) {
+  .picker-control { min-width: 125px; }
+  .picker-control select { max-width: 155px; }
+  .reasoning-picker { min-width: 90px; }
+}
+@media (max-width: 650px) {
+  .topbar-right { gap: 5px; }
+  .picker-control { min-width: 0; }
+  .picker-control > span { display: none; }
+  .picker-control select { max-width: 116px; height: 28px; font-size: 8px; padding-left: 6px; }
+  .reasoning-picker select { max-width: 80px; }
+}
